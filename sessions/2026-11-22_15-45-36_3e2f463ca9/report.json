@@ -1,0 +1,884 @@
+{
+  "session_id": "3e2f463ca9bf4b838775d60af674bcdf",
+  "finished_utc": "2026-11-22T14:47:14.714+00:00",
+  "duration_seconds": 98.5,
+  "questions_answered": 18,
+  "skipped_questions": 0,
+  "self_report": {
+    "topic": "a deadline",
+    "concern": "The final result",
+    "intensity": {
+      "before": 78,
+      "after": 82,
+      "difference": 4
+    },
+    "clarity": {
+      "before": 18,
+      "after": 9,
+      "difference": -9
+    },
+    "body": "Throat",
+    "quality": "heaviness",
+    "handle": "heaviness",
+    "description_fit": "mostly",
+    "connected_aspect": "Not enough time",
+    "detail": null,
+    "change_description": "It feels a bit different",
+    "takeaway": "Nothing in particular",
+    "fuzzy_start": {
+      "intensity": {
+        "low": 0.0,
+        "medium": 0.06666666666666667,
+        "high": 0.9428571428571428
+      },
+      "clarity": {
+        "low": 1.0,
+        "medium": 0.0,
+        "high": 0.0
+      }
+    },
+    "fuzzy_end": {
+      "intensity": {
+        "low": 0.0,
+        "medium": 0.0,
+        "high": 1.0
+      },
+      "clarity": {
+        "low": 1.0,
+        "medium": 0.0,
+        "high": 0.0
+      }
+    },
+    "note": "Self-report only. These are observations, not a diagnosis."
+  },
+  "sensor": {
+    "duration_s": 98,
+    "sampled_seconds": 99,
+    "discarded_samples": 0,
+    "baseline_seconds": [
+      0,
+      30
+    ],
+    "final_seconds": [
+      68,
+      98
+    ],
+    "metrics": {
+      "HR": {
+        "source": "HR",
+        "start_seconds": 21,
+        "end_seconds": 29,
+        "issue": null,
+        "baseline": 59.425,
+        "end": 75.468,
+        "delta": 16.043,
+        "unit": "bpm",
+        "observed_seconds": 88,
+        "fuzzy_start": [
+          {
+            "term": "low",
+            "membership": 0.911
+          },
+          {
+            "term": "normal",
+            "membership": 0.071
+          }
+        ],
+        "fuzzy_end": [
+          {
+            "term": "normal",
+            "membership": 0.873
+          }
+        ]
+      },
+      "EA": {
+        "source": "EA",
+        "start_seconds": 30,
+        "end_seconds": 30,
+        "issue": null,
+        "baseline": 1.888,
+        "end": 1.906,
+        "delta": 0.018,
+        "unit": "µS",
+        "observed_seconds": 99,
+        "fuzzy_start": [],
+        "fuzzy_end": []
+      },
+      "T1": {
+        "source": "TH",
+        "start_seconds": 30,
+        "end_seconds": 30,
+        "issue": null,
+        "baseline": 30.832,
+        "end": 30.815,
+        "delta": -0.017,
+        "unit": "°C",
+        "observed_seconds": 99,
+        "fuzzy_start": [],
+        "fuzzy_end": []
+      },
+      "MOTION": {
+        "source": "MOTION",
+        "start_seconds": 30,
+        "end_seconds": 30,
+        "issue": null,
+        "baseline": 0.037,
+        "end": 0.024,
+        "delta": -0.013,
+        "unit": "g (approx.)",
+        "observed_seconds": 99,
+        "fuzzy_start": [],
+        "fuzzy_end": []
+      }
+    },
+    "stages": [
+      {
+        "name": "Clearing a Space",
+        "duration_s": 56,
+        "HR": 62.526,
+        "EA": 1.895,
+        "MOTION": 0.031
+      },
+      {
+        "name": "Felt Sense",
+        "duration_s": 3,
+        "HR": 65.733,
+        "EA": 1.895,
+        "MOTION": 0.024
+      },
+      {
+        "name": "Handle",
+        "duration_s": 1,
+        "HR": null,
+        "EA": null,
+        "MOTION": null
+      },
+      {
+        "name": "Resonating",
+        "duration_s": 1,
+        "HR": null,
+        "EA": null,
+        "MOTION": null
+      },
+      {
+        "name": "Asking",
+        "duration_s": 25,
+        "HR": 64.455,
+        "EA": 1.91,
+        "MOTION": 0.024
+      },
+      {
+        "name": "Receiving",
+        "duration_s": 12,
+        "HR": 90.981,
+        "EA": 1.899,
+        "MOTION": 0.024
+      }
+    ],
+    "notes": [
+      "Exploratory 30-second averages of incoming OSC samples, not calibrated medical measurements.",
+      "Heart rate can be distorted by movement and poor optical contact. EDA cannot identify an emotion.",
+      "Motion is approximated by |sqrt(AX²+AY²+AZ²)-1|; slow movements may be missed.",
+      "Heart-rate and temperature categories use illustrative ranges, not validated thresholds."
+    ],
+    "per_second": [
+      {
+        "second": 0,
+        "EA": 1.84767,
+        "TH": 30.716,
+        "MOTION": 0.01664,
+        "HR": 69.76
+      },
+      {
+        "second": 1,
+        "EA": 1.84939,
+        "TH": 30.72771,
+        "MOTION": 0.01672,
+        "HR": 69.41
+      },
+      {
+        "second": 2,
+        "EA": 1.86849,
+        "TH": 30.73287,
+        "MOTION": 0.01571,
+        "HR": 66.33
+      },
+      {
+        "second": 3,
+        "EA": 1.87609,
+        "TH": 30.71114,
+        "MOTION": 0.01717,
+        "HR": 68.26
+      },
+      {
+        "second": 4,
+        "EA": 1.87177,
+        "TH": 30.7725,
+        "MOTION": 0.06103,
+        "HR": 68.96
+      },
+      {
+        "second": 5,
+        "HR": 68.495,
+        "EA": 1.86599,
+        "MOTION": 0.07119,
+        "TH": 30.71671
+      },
+      {
+        "second": 6,
+        "EA": 1.86242,
+        "TH": 30.75263,
+        "MOTION": 0.0836,
+        "HR": 68.71
+      },
+      {
+        "second": 7,
+        "EA": 1.87561,
+        "TH": 30.6945,
+        "MOTION": 0.04218
+      },
+      {
+        "second": 8,
+        "HR": 63.86,
+        "EA": 1.88224,
+        "MOTION": 0.08991,
+        "TH": 30.68014
+      },
+      {
+        "second": 9,
+        "EA": 1.85773,
+        "TH": 30.70271,
+        "MOTION": 0.03763,
+        "HR": 58.68
+      },
+      {
+        "second": 10,
+        "EA": 1.87509,
+        "TH": 30.71,
+        "MOTION": 0.04021,
+        "HR": 56.39
+      },
+      {
+        "second": 11,
+        "EA": 1.93873,
+        "MOTION": 0.04138,
+        "TH": 30.6905,
+        "HR": 61.4
+      },
+      {
+        "second": 12,
+        "EA": 1.95995,
+        "TH": 30.68656,
+        "MOTION": 0.04163,
+        "HR": 59.25
+      },
+      {
+        "second": 13,
+        "EA": 1.90305,
+        "TH": 30.67029,
+        "MOTION": 0.043,
+        "HR": 58.91
+      },
+      {
+        "second": 14,
+        "EA": 1.85978,
+        "TH": 30.66425,
+        "MOTION": 0.04552
+      },
+      {
+        "second": 15,
+        "EA": 1.84364,
+        "TH": 30.682,
+        "MOTION": 0.04302
+      },
+      {
+        "second": 16,
+        "EA": 1.83423,
+        "TH": 30.65162,
+        "MOTION": 0.04403
+      },
+      {
+        "second": 17,
+        "EA": 1.82953,
+        "MOTION": 0.05876,
+        "TH": 30.68471,
+        "HR": 49.32
+      },
+      {
+        "second": 18,
+        "EA": 1.86314,
+        "TH": 30.66625,
+        "MOTION": 0.01365,
+        "HR": 59.2
+      },
+      {
+        "second": 19,
+        "EA": 1.87531,
+        "TH": 30.66914,
+        "MOTION": 0.01276
+      },
+      {
+        "second": 20,
+        "EA": 1.87165,
+        "TH": 30.67075,
+        "MOTION": 0.03033
+      },
+      {
+        "second": 21,
+        "EA": 1.85714,
+        "TH": 30.70988,
+        "MOTION": 0.04843,
+        "HR": 50.61
+      },
+      {
+        "second": 22,
+        "EA": 1.87044,
+        "MOTION": 0.02997,
+        "TH": 30.96614
+      },
+      {
+        "second": 23,
+        "EA": 1.91374,
+        "TH": 31.466,
+        "MOTION": 0.01828,
+        "HR": 44.65
+      },
+      {
+        "second": 24,
+        "EA": 1.99565,
+        "TH": 31.4895,
+        "MOTION": 0.02569,
+        "HR": 54.34
+      },
+      {
+        "second": 25,
+        "EA": 1.97765,
+        "MOTION": 0.03275,
+        "TH": 31.22443,
+        "HR": 55.6
+      },
+      {
+        "second": 26,
+        "EA": 1.93166,
+        "TH": 31.15762,
+        "MOTION": 0.02708
+      },
+      {
+        "second": 27,
+        "HR": 50.99,
+        "EA": 1.92656,
+        "TH": 31.114,
+        "MOTION": 0.01835
+      },
+      {
+        "second": 28,
+        "EA": 1.93867,
+        "MOTION": 0.01725,
+        "TH": 31.11457
+      },
+      {
+        "second": 29,
+        "EA": 1.92284,
+        "TH": 31.07129,
+        "MOTION": 0.01946,
+        "HR": 44.79
+      },
+      {
+        "second": 30,
+        "EA": 1.91805,
+        "TH": 31.07487,
+        "MOTION": 0.0187,
+        "HR": 52.38
+      },
+      {
+        "second": 31,
+        "EA": 1.92824,
+        "MOTION": 0.01904,
+        "TH": 31.02486,
+        "HR": 54.07
+      },
+      {
+        "second": 32,
+        "EA": 1.9168,
+        "TH": 30.99713,
+        "MOTION": 0.02331,
+        "HR": 57.21
+      },
+      {
+        "second": 33,
+        "EA": 1.90281,
+        "TH": 30.995,
+        "MOTION": 0.02751,
+        "HR": 58.38
+      },
+      {
+        "second": 34,
+        "EA": 1.93825,
+        "MOTION": 0.02862,
+        "HR": 63.955,
+        "TH": 30.98643
+      },
+      {
+        "second": 35,
+        "EA": 1.95315,
+        "TH": 30.94914,
+        "MOTION": 0.03606,
+        "HR": 67.87
+      },
+      {
+        "second": 36,
+        "EA": 1.95009,
+        "TH": 30.95075,
+        "MOTION": 0.02641,
+        "HR": 67.28
+      },
+      {
+        "second": 37,
+        "EA": 1.93957,
+        "MOTION": 0.03128,
+        "TH": 30.967,
+        "HR": 68.2
+      },
+      {
+        "second": 38,
+        "EA": 1.94639,
+        "TH": 30.93163,
+        "MOTION": 0.02244,
+        "HR": 70.59
+      },
+      {
+        "second": 39,
+        "EA": 1.93182,
+        "TH": 30.94137,
+        "MOTION": 0.02639,
+        "HR": 67.72
+      },
+      {
+        "second": 40,
+        "HR": 69.34,
+        "EA": 1.91579,
+        "MOTION": 0.02429,
+        "TH": 30.89443
+      },
+      {
+        "second": 41,
+        "EA": 1.90141,
+        "TH": 30.89071,
+        "MOTION": 0.02563,
+        "HR": 66.28
+      },
+      {
+        "second": 42,
+        "EA": 1.88399,
+        "TH": 30.96137,
+        "MOTION": 0.02175,
+        "HR": 64.88
+      },
+      {
+        "second": 43,
+        "EA": 1.8637,
+        "TH": 30.91186,
+        "MOTION": 0.02013,
+        "HR": 64.35
+      },
+      {
+        "second": 44,
+        "HR": 64.9,
+        "EA": 1.85326,
+        "TH": 30.8785,
+        "MOTION": 0.01954
+      },
+      {
+        "second": 45,
+        "EA": 1.86756,
+        "TH": 30.912,
+        "MOTION": 0.02263,
+        "HR": 64.14
+      },
+      {
+        "second": 46,
+        "EA": 1.88305,
+        "MOTION": 0.02305,
+        "TH": 30.89314,
+        "HR": 65.76
+      },
+      {
+        "second": 47,
+        "EA": 1.88033,
+        "TH": 30.89925,
+        "MOTION": 0.02452,
+        "HR": 67.02
+      },
+      {
+        "second": 48,
+        "EA": 1.87543,
+        "TH": 30.908,
+        "MOTION": 0.02637,
+        "HR": 68.79
+      },
+      {
+        "second": 49,
+        "EA": 1.87318,
+        "MOTION": 0.0239,
+        "TH": 30.86986,
+        "HR": 67.39
+      },
+      {
+        "second": 50,
+        "EA": 1.87261,
+        "TH": 30.88637,
+        "MOTION": 0.02448,
+        "HR": 67.57
+      },
+      {
+        "second": 51,
+        "EA": 1.8764,
+        "TH": 30.85229,
+        "MOTION": 0.02184,
+        "HR": 67.7
+      },
+      {
+        "second": 52,
+        "EA": 1.89121,
+        "TH": 30.87663,
+        "MOTION": 0.02427,
+        "HR": 67.15
+      },
+      {
+        "second": 53,
+        "HR": 66.215,
+        "EA": 1.89927,
+        "TH": 30.83463,
+        "MOTION": 0.02479
+      },
+      {
+        "second": 54,
+        "EA": 1.89906,
+        "MOTION": 0.02384,
+        "TH": 30.88443,
+        "HR": 65.9
+      },
+      {
+        "second": 55,
+        "EA": 1.89619,
+        "MOTION": 0.02366,
+        "TH": 30.85857,
+        "HR": 65.75
+      },
+      {
+        "second": 56,
+        "EA": 1.8954,
+        "TH": 30.8955,
+        "MOTION": 0.02377,
+        "HR": 65.63
+      },
+      {
+        "second": 57,
+        "EA": 1.8955,
+        "TH": 30.83886,
+        "MOTION": 0.02351,
+        "HR": 66.2
+      },
+      {
+        "second": 58,
+        "EA": 1.89531,
+        "TH": 30.87,
+        "MOTION": 0.02513,
+        "HR": 65.37
+      },
+      {
+        "second": 59,
+        "EA": 1.89585,
+        "TH": 30.82375,
+        "MOTION": 0.02321,
+        "HR": 64.18
+      },
+      {
+        "second": 60,
+        "EA": 1.89627,
+        "MOTION": 0.02385,
+        "TH": 30.90171,
+        "HR": 64.41
+      },
+      {
+        "second": 61,
+        "EA": 1.89774,
+        "MOTION": 0.02502,
+        "TH": 30.86313,
+        "HR": 64.59
+      },
+      {
+        "second": 62,
+        "EA": 1.8991,
+        "TH": 30.85429,
+        "MOTION": 0.02395,
+        "HR": 64.73
+      },
+      {
+        "second": 63,
+        "EA": 1.90011,
+        "TH": 30.94114,
+        "MOTION": 0.02502,
+        "HR": 64.23
+      },
+      {
+        "second": 64,
+        "EA": 1.90161,
+        "TH": 30.83325,
+        "MOTION": 0.02351,
+        "HR": 64.45
+      },
+      {
+        "second": 65,
+        "EA": 1.9098,
+        "TH": 30.80825,
+        "MOTION": 0.0229,
+        "HR": 64.02
+      },
+      {
+        "second": 66,
+        "EA": 1.91152,
+        "MOTION": 0.02427,
+        "TH": 30.80857,
+        "HR": 63.13
+      },
+      {
+        "second": 67,
+        "HR": 64.97,
+        "EA": 1.91169,
+        "TH": 30.862,
+        "MOTION": 0.02494
+      },
+      {
+        "second": 68,
+        "HR": 65.975,
+        "EA": 1.92111,
+        "TH": 30.8745,
+        "MOTION": 0.02401
+      },
+      {
+        "second": 69,
+        "EA": 1.9294,
+        "TH": 30.82171,
+        "MOTION": 0.02443,
+        "HR": 64.86
+      },
+      {
+        "second": 70,
+        "EA": 1.93183,
+        "TH": 30.81275,
+        "MOTION": 0.02531,
+        "HR": 65.6
+      },
+      {
+        "second": 71,
+        "EA": 1.9257,
+        "TH": 30.84062,
+        "MOTION": 0.02476,
+        "HR": 64.91
+      },
+      {
+        "second": 72,
+        "EA": 1.91621,
+        "MOTION": 0.02358,
+        "TH": 30.833,
+        "HR": 62.39
+      },
+      {
+        "second": 73,
+        "EA": 1.91184,
+        "TH": 30.776,
+        "MOTION": 0.02457,
+        "HR": 63.68
+      },
+      {
+        "second": 74,
+        "EA": 1.90951,
+        "TH": 30.82729,
+        "MOTION": 0.02424,
+        "HR": 63.42
+      },
+      {
+        "second": 75,
+        "EA": 1.90805,
+        "MOTION": 0.02394,
+        "TH": 30.82986,
+        "HR": 63.21
+      },
+      {
+        "second": 76,
+        "EA": 1.9055,
+        "TH": 30.8545,
+        "MOTION": 0.02414,
+        "HR": 64.32
+      },
+      {
+        "second": 77,
+        "EA": 1.90442,
+        "TH": 30.79129,
+        "MOTION": 0.02466,
+        "HR": 65.18
+      },
+      {
+        "second": 78,
+        "EA": 1.90184,
+        "TH": 30.80212,
+        "MOTION": 0.02389,
+        "HR": 64.58
+      },
+      {
+        "second": 79,
+        "EA": 1.90157,
+        "TH": 30.80757,
+        "MOTION": 0.02437,
+        "HR": 64.12
+      },
+      {
+        "second": 80,
+        "EA": 1.90302,
+        "TH": 30.81875,
+        "MOTION": 0.02511,
+        "HR": 65.74
+      },
+      {
+        "second": 81,
+        "EA": 1.90847,
+        "MOTION": 0.02444,
+        "HR": 65.63,
+        "TH": 30.81171
+      },
+      {
+        "second": 82,
+        "EA": 1.9117,
+        "TH": 30.85337,
+        "MOTION": 0.02397,
+        "HR": 63.39
+      },
+      {
+        "second": 83,
+        "HR": 65.18,
+        "EA": 1.91001,
+        "TH": 30.84529,
+        "MOTION": 0.0238
+      },
+      {
+        "second": 84,
+        "HR": 64.605,
+        "EA": 1.90687,
+        "TH": 30.83975,
+        "MOTION": 0.02347
+      },
+      {
+        "second": 85,
+        "EA": 1.90349,
+        "TH": 30.83186,
+        "MOTION": 0.02357
+      },
+      {
+        "second": 86,
+        "HR": 63.56,
+        "EA": 1.89737,
+        "TH": 30.80162,
+        "MOTION": 0.0249
+      },
+      {
+        "second": 87,
+        "EA": 1.89316,
+        "TH": 30.80786,
+        "MOTION": 0.02459,
+        "HR": 65.21
+      },
+      {
+        "second": 88,
+        "EA": 1.88992,
+        "TH": 30.8005,
+        "MOTION": 0.02365,
+        "HR": 62.21
+      },
+      {
+        "second": 89,
+        "HR": 151.58,
+        "EA": 1.88941,
+        "TH": 30.8255,
+        "MOTION": 0.02411
+      },
+      {
+        "second": 90,
+        "EA": 1.89055,
+        "MOTION": 0.0243,
+        "TH": 30.78671,
+        "HR": 125.63
+      },
+      {
+        "second": 91,
+        "EA": 1.89381,
+        "TH": 30.82043,
+        "MOTION": 0.02348,
+        "HR": 110.53
+      },
+      {
+        "second": 92,
+        "EA": 1.90051,
+        "TH": 30.828,
+        "MOTION": 0.02538,
+        "HR": 102.63
+      },
+      {
+        "second": 93,
+        "EA": 1.90858,
+        "TH": 30.78475,
+        "MOTION": 0.02428,
+        "HR": 94.32
+      },
+      {
+        "second": 94,
+        "EA": 1.91346,
+        "MOTION": 0.02501,
+        "TH": 30.78571,
+        "HR": 85.7
+      },
+      {
+        "second": 95,
+        "EA": 1.90865,
+        "TH": 30.77314,
+        "MOTION": 0.02399,
+        "HR": 81.15
+      },
+      {
+        "second": 96,
+        "EA": 1.90073,
+        "TH": 30.79237,
+        "MOTION": 0.02471,
+        "HR": 77.01
+      },
+      {
+        "second": 97,
+        "EA": 1.89758,
+        "TH": 30.76343,
+        "MOTION": 0.02311,
+        "HR": 72.24
+      },
+      {
+        "second": 98,
+        "EA": 1.8994,
+        "TH": 30.835,
+        "MOTION": 0.02408
+      }
+    ]
+  },
+  "observations": [
+    "Reported feeling intensity: 78/100 → 82/100 (+4 points).",
+    "Reported description clarity: 18/100 → 9/100 (-9 points).",
+    "Participant described their experience as: It feels a bit different.",
+    "Heart rate: 59.425 → 75.468 bpm (Δ +16.043); first/last 30-second means.",
+    "Skin conductance: 1.888 → 1.906 µS (Δ +0.018); first/last 30-second means.",
+    "Sensor temperature [TH]: 30.832 → 30.815 °C (Δ -0.017); first/last 30-second means.",
+    "Approximate motion: 0.037 → 0.024 g (approx.) (Δ -0.013); first/last 30-second means."
+  ],
+  "cautions": [
+    "Changes in physiological signals do not establish the cause or a particular emotion.",
+    "EmotiBit optical contact, movement, and signal interruptions can distort readings.",
+    "Fuzzy descriptions are illustrative categories, not diagnostic judgments.",
+    "A missing comparison does not mean there was no physiological change."
+  ]
+}

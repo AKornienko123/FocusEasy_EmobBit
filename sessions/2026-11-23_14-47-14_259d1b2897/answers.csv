@@ -1,0 +1,18 @@
+﻿timestamp_utc,seconds_from_start,focusing_stage,step_id,question,answer,skipped,next_step,fuzzy_action,question_style
+2026-11-23T13:48:17.396+00:00,62.8,Clearing a Space,topic,What is on your mind today?,An exam,False,concern,,
+2026-11-23T13:48:32.091+00:00,77.49,Clearing a Space,concern,Which part feels most important right now?,The results / grades,False,intensity_before,,
+2026-11-23T13:48:48.657+00:00,94.06,Clearing a Space,intensity_before,How strong does this issue feel right now?,70,False,clarity_before,,
+2026-11-23T13:49:00.677+00:00,106.08,Clearing a Space,clarity_before,How easy is it to describe right now?,20,False,space,,
+2026-11-23T13:49:44.925+00:00,150.32,Clearing a Space,space,"For a short moment, can you stay with just this one issue?","Yes, I can focus on this one",False,sense,,
+2026-11-23T13:49:58.162+00:00,163.56,Felt Sense,sense,"When you think about an upcoming exam, what do you notice first?",A body feeling,False,location,,
+2026-11-23T13:50:30.976+00:00,196.38,Felt Sense,location,"If there is a body feeling, where do you notice it most?",Chest,False,quality,,
+2026-11-23T13:50:35.431+00:00,200.83,Handle,quality,What word fits this feeling in your chest best?,Pressure / tight,False,fit,,
+2026-11-23T13:50:46.401+00:00,211.8,Resonating,fit,Does 'pressure or tightness' feel about right?,Only partly,False,refine,clarify,guided
+2026-11-23T13:51:08.412+00:00,233.81,Resonating,refine,What word feels closer?,Heavy,False,fit_again,clarify,guided
+2026-11-23T13:51:14.054+00:00,239.45,Resonating,fit_again,Does 'Heavy' fit better?,Mostly,False,aspect,clarify,guided
+2026-11-23T13:51:39.278+00:00,264.68,Asking,aspect,What part of the issue feels most important now?,Not enough time,False,meaning,explore,guided
+2026-11-23T13:52:03.486+00:00,288.89,Asking,meaning,"If you stay with that part, does one small detail come up?",Nothing specific,False,movement,explore,guided
+2026-11-23T13:52:22.418+00:00,307.82,Receiving,movement,"Now compare with the start. What changed, if anything?",It feels stronger,False,takeaway,explore,guided
+2026-11-23T13:52:35.509+00:00,320.91,Receiving,takeaway,What do you want to remember from this session?,Something to explore later,False,intensity_after,explore,guided
+2026-11-23T13:52:49.799+00:00,335.2,Receiving,intensity_after,How strong does the issue feel now?,76,False,clarity_after,explore,guided
+2026-11-23T13:52:51.718+00:00,337.12,Receiving,clarity_after,How easy is it to describe now?,22,False,finished,explore,guided

@@ -1,0 +1,213 @@
+{
+  "session_id": "259d1b2897ed4d34a36757255bca00f5",
+  "messages": [
+    {
+      "role": "bot",
+      "text": "What is on your mind today?"
+    },
+    {
+      "role": "user",
+      "text": "An exam"
+    },
+    {
+      "role": "bot",
+      "text": "Good. We will stay with this one issue for now."
+    },
+    {
+      "role": "bot",
+      "text": "Which part feels most important right now?"
+    },
+    {
+      "role": "user",
+      "text": "The results / grades"
+    },
+    {
+      "role": "bot",
+      "text": "Okay. We will use that as the starting point."
+    },
+    {
+      "role": "bot",
+      "text": "How strong does this issue feel right now?"
+    },
+    {
+      "role": "user",
+      "text": "70"
+    },
+    {
+      "role": "bot",
+      "text": "Thanks. This is just your own starting estimate."
+    },
+    {
+      "role": "bot",
+      "text": "How easy is it to describe right now?"
+    },
+    {
+      "role": "user",
+      "text": "20"
+    },
+    {
+      "role": "bot",
+      "text": "Good. It does not need to be clear yet."
+    },
+    {
+      "role": "bot",
+      "text": "For a short moment, can you stay with just this one issue?"
+    },
+    {
+      "role": "user",
+      "text": "Yes, I can focus on this one"
+    },
+    {
+      "role": "bot",
+      "text": "Good. You only need to stay with it for a short time."
+    },
+    {
+      "role": "bot",
+      "text": "When you think about an upcoming exam, what do you notice first?"
+    },
+    {
+      "role": "user",
+      "text": "A body feeling"
+    },
+    {
+      "role": "bot",
+      "text": "Good. Let us see whether one place or sensation stands out more."
+    },
+    {
+      "role": "bot",
+      "text": "If there is a body feeling, where do you notice it most?"
+    },
+    {
+      "role": "user",
+      "text": "Chest"
+    },
+    {
+      "role": "bot",
+      "text": "Okay. We will use that as a reference point."
+    },
+    {
+      "role": "bot",
+      "text": "What word fits this feeling in your chest best?"
+    },
+    {
+      "role": "user",
+      "text": "Pressure / tight"
+    },
+    {
+      "role": "bot",
+      "text": "Okay. We can try the phrase 'pressure or tightness' and see how well it fits."
+    },
+    {
+      "role": "bot",
+      "text": "Does 'pressure or tightness' feel about right?"
+    },
+    {
+      "role": "user",
+      "text": "Only partly"
+    },
+    {
+      "role": "bot",
+      "text": "Useful. That means the wording needs a small correction."
+    },
+    {
+      "role": "bot",
+      "text": "What word feels closer?"
+    },
+    {
+      "role": "user",
+      "text": "Heavy"
+    },
+    {
+      "role": "bot",
+      "text": "Good. We will keep the new wording simple and move on."
+    },
+    {
+      "role": "bot",
+      "text": "Does 'Heavy' fit better?"
+    },
+    {
+      "role": "user",
+      "text": "Mostly"
+    },
+    {
+      "role": "bot",
+      "text": "Good. We will keep the new wording simple and move on."
+    },
+    {
+      "role": "bot",
+      "text": "What part of the issue feels most important now?"
+    },
+    {
+      "role": "user",
+      "text": "Not enough time"
+    },
+    {
+      "role": "bot",
+      "text": "Okay. Let us stay with that part for a moment."
+    },
+    {
+      "role": "bot",
+      "text": "If you stay with that part, does one small detail come up?"
+    },
+    {
+      "role": "user",
+      "text": "Nothing specific"
+    },
+    {
+      "role": "bot",
+      "text": "That is fine. Nothing new has to appear."
+    },
+    {
+      "role": "bot",
+      "text": "Now compare with the start. What changed, if anything?"
+    },
+    {
+      "role": "user",
+      "text": "It feels stronger"
+    },
+    {
+      "role": "bot",
+      "text": "Good. Any result is okay, including no change."
+    },
+    {
+      "role": "bot",
+      "text": "What do you want to remember from this session?"
+    },
+    {
+      "role": "user",
+      "text": "Something to explore later"
+    },
+    {
+      "role": "bot",
+      "text": "Thanks. Let us finish with the end ratings."
+    },
+    {
+      "role": "bot",
+      "text": "How strong does the issue feel now?"
+    },
+    {
+      "role": "user",
+      "text": "76"
+    },
+    {
+      "role": "bot",
+      "text": "Okay. One last rating now."
+    },
+    {
+      "role": "bot",
+      "text": "How easy is it to describe now?"
+    },
+    {
+      "role": "user",
+      "text": "22"
+    },
+    {
+      "role": "bot",
+      "text": "Done. Your summary will show what changed and what stayed the same."
+    },
+    {
+      "role": "bot",
+      "text": "You finished the session. Open the summary to see what changed and what stayed the same."
+    }
+  ]
+}
