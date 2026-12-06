@@ -76,46 +76,48 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 .highlight-item{background:#f5f9ff;border:1px solid #e0ebf5;border-radius:12px;padding:12px;margin:10px 0}
 .highlight-item strong{display:block;font-size:14px}
 .highlight-item p{margin:5px 0;font-size:13px;color:#4d5b6a}
-/* FocusEase visual polish: quiet surfaces, clear hierarchy, confident actions. */
+/* FocusEase visual identity: calm, editorial, and unmistakably interactive. */
 :root{
-  --bg:#f3f5f3;--panel:#f8faf8;--ink:#1f2b35;--muted:#64727c;
-  --line:#dfe6e3;--accent:#245fa8;--accent-2:#4a89c7;--soft:#eaf2fb;
-  --shadow:0 18px 48px rgba(27,48,64,.09);
+  --bg:#f2f1ed;--paper:#fffefa;--panel:#f6f7f4;--ink:#202a33;--muted:#68747b;
+  --line:#e2e5df;--accent:#225fb4;--accent-2:#397f83;--soft:#edf3fa;
+  --shadow:0 24px 72px rgba(31,43,51,.11);--radius:22px;
 }
-body{background:radial-gradient(ellipse at 50% -18%,#fff 0%,var(--bg) 68%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.005em}
-.app{border-radius:26px;box-shadow:0 22px 60px rgba(31,49,61,.1)}
-header{padding:15px 24px;background:rgba(255,255,255,.97)}
-.brand h1{font-size:17px;letter-spacing:-.025em}.logo{border-radius:14px}
-.top-actions{gap:8px}
-.btn:not(.secondary):not(.ghost){background:#245fa8;color:#fff;border-color:#245fa8;font-weight:680;box-shadow:0 3px 8px rgba(36,95,168,.2);transition:background .16s ease,box-shadow .16s ease,transform .16s ease}
-.btn:not(.secondary):not(.ghost):hover{background:#1c4f91;border-color:#1c4f91;box-shadow:0 5px 12px rgba(36,95,168,.24);transform:translateY(-1px)}
-.btn:not(.secondary):not(.ghost):active{transform:translateY(0);box-shadow:0 1px 3px rgba(36,95,168,.2)}
-.btn:disabled{opacity:.48;box-shadow:none;transform:none}
-.btn.secondary{transition:background .16s ease,border-color .16s ease}.btn.secondary:hover{background:#f6f8fa;border-color:#c8d3dc}
-.progress{background:#fcfdfc;padding:13px 24px}
-.progress-dot{width:25px;height:4px;border-radius:99px;background:#e2e7e5;transition:background .2s ease,width .2s ease}
-.progress-dot.complete{background:#8aa9c8}.progress-dot.current{width:35px;background:var(--accent)}
-.messages{padding:24px 28px 20px;gap:13px;background:linear-gradient(180deg,#fff 0%,#fdfefd 100%);scrollbar-color:#c2cdd4 #f7f9fa}
-.message{max-width:min(780px,86%);padding:13px 17px;border-radius:17px;box-shadow:0 3px 12px rgba(31,49,61,.035)}
-.message.bot{background:#f3f6f8}.message.user{background:#eaf3ed}
-.message .who{font-size:10px;letter-spacing:.09em;margin-bottom:4px}.message .text{font-size:15px;line-height:1.6}
-.composer{background:#fbfcfb;box-shadow:0 -8px 24px rgba(31,49,61,.025)}
-.choice{border-color:#c8d5df;border-radius:12px;transition:background .14s ease,border-color .14s ease,transform .14s ease}.choice:hover{background:#f1f6fb;border-color:#9bb8d3;transform:translateY(-1px)}
-.scale-box{border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(31,49,61,.04)}
-.scale-box input[type=range]{accent-color:#245fa8;cursor:pointer}
-.sidebar{background:#f7f9f7;gap:14px;scrollbar-color:#c2cdd4 #f7f9fa}
-.guide{box-shadow:0 3px 12px rgba(31,49,61,.025)}
-.guide h3{font-size:22px;letter-spacing:-.025em}.guide .goal{color:#244d75}
-.question-box{background:#f3f7fb;border-color:#dce7f0;border-radius:14px}.question-box strong{color:#2b527b}
-.modal{box-shadow:0 35px 90px rgba(12,27,40,.28)}
-@media (prefers-reduced-motion:reduce){.btn,.choice,.progress-dot{transition:none!important}}
+body{background:radial-gradient(ellipse at 50% -24%,#fff 0%,#f4f5f1 58%,#e9eeec 100%);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.006em}
+.app{max-width:1540px;border:1px solid rgba(208,216,211,.9);border-radius:28px;box-shadow:0 30px 90px rgba(37,48,53,.13)}
+header{padding:17px 26px;background:rgba(255,254,250,.96);backdrop-filter:blur(16px)}
+.brand{gap:13px}.brand h1{font-size:18px;font-weight:760;letter-spacing:-.04em}.brand p{font-size:12px;letter-spacing:.015em}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#e7eff8,#f0f5ef);box-shadow:inset 0 0 0 1px rgba(44,91,135,.07)}
+.top-actions{gap:9px}.btn{border-radius:13px;padding:11px 17px;transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.btn:not(.secondary):not(.ghost){background:linear-gradient(135deg,#2869bd,#1e559c);color:#fff;border:1px solid #1e559c;font-weight:720;box-shadow:0 7px 18px rgba(34,95,180,.22)}
+.btn:not(.secondary):not(.ghost):hover{background:linear-gradient(135deg,#3479ce,#205ca9);box-shadow:0 10px 22px rgba(34,95,180,.28);transform:translateY(-1px)}
+.btn:not(.secondary):not(.ghost):active{transform:translateY(0);box-shadow:0 3px 8px rgba(34,95,180,.2)}
+.btn.secondary,.btn.ghost{background:#fffefa;border-color:#dce2df;color:#25313b;font-weight:680}.btn.secondary:hover,.btn.ghost:hover{background:#f4f7f5;border-color:#c5d2d1;transform:translateY(-1px)}.btn:disabled{opacity:.48;box-shadow:none;transform:none}
+.start-screen{background:radial-gradient(ellipse at 80% 10%,rgba(221,235,250,.5),transparent 42%),linear-gradient(145deg,#fffefa,#f5f7f3 68%,#edf3f5)}
+.start-wrap{max-width:1240px;padding:clamp(34px,5vw,70px) 30px 64px;grid-template-columns:minmax(0,1.18fr) minmax(350px,.82fr);gap:clamp(28px,4vw,56px);align-items:center}
+.eyebrow{font-size:11px;letter-spacing:.19em;color:#2868b1}.hero h2{max-width:720px;font-size:clamp(40px,4.2vw,62px);line-height:1.02;letter-spacing:-.055em;margin:15px 0 22px;font-weight:760}.hero>p{max-width:650px;color:#53616a;font-size:17px;line-height:1.75;margin:0 0 28px}.hero>p strong{color:#25333d}
+.card{border-color:#e1e6e1;border-radius:23px;padding:25px;background:rgba(255,254,250,.9);box-shadow:0 14px 42px rgba(34,49,54,.055)}.start-wrap>.card{padding:30px;box-shadow:0 22px 56px rgba(34,49,54,.09)}.start-wrap>.card h3{font-size:22px;letter-spacing:-.035em;margin-bottom:17px!important}
+.list{gap:16px;margin:8px 0 0}.list .item{gap:14px}.dot{flex-basis:34px;height:34px;border-radius:12px;background:#edf3f9;color:#2866aa}.item strong{font-size:15px;letter-spacing:-.015em}.item span{display:block;margin-top:2px;font-size:13px;line-height:1.55;color:#718087}
+.option-line{padding:16px 0;border-color:#edf0eb}.option-line input{accent-color:#2868b1;width:17px;height:17px}.option-line strong{font-size:15px}.option-line .small{display:inline-block;margin-top:4px;line-height:1.55;color:#748087}.start-actions{margin-top:24px}.footer-line{margin-top:24px;color:#849097}
+.progress{background:#fffefa;padding:14px 25px;border-color:#e5e8e3}.progress-left strong{font-size:14px;letter-spacing:-.01em}.progress-left span{font-size:12px}.progress-right{gap:8px}.progress-dot{width:24px;height:4px;border-radius:99px;background:#e5e9e5;transition:background .2s ease,width .2s ease}.progress-dot.complete{background:#91b8dc}.progress-dot.current{width:34px;background:#2868b1}
+.workspace{grid-template-columns:minmax(0,1.28fr) minmax(370px,.72fr)}.main{border-color:#e4e8e4}.messages{padding:26px clamp(20px,3vw,42px) 22px;gap:15px;background:linear-gradient(180deg,#fffefa,#fcfdfa);scrollbar-color:#c6d0d1 #f7f8f5}.message{max-width:min(780px,86%);padding:15px 19px;border-radius:19px;box-shadow:0 5px 18px rgba(32,48,54,.045)}.message.bot{background:#f1f4f5;border-bottom-left-radius:7px}.message.user{background:#eaf3ef;border-bottom-right-radius:7px}.message .who{font-size:10px;letter-spacing:.12em;color:#7b898c;margin-bottom:5px}.message .text{font-size:16px;line-height:1.58;letter-spacing:-.015em}
+.composer{padding:17px clamp(16px,2vw,28px) 18px;background:#fbfcf9;border-color:#e3e8e3;box-shadow:0 -10px 28px rgba(31,43,51,.035)}.choice-row{gap:9px}.choice{padding:12px 16px;border:1px solid #cbd7dd;border-radius:14px;background:#fffefa;font-weight:620;transition:background .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease}.choice:hover{background:#f2f7fb;border-color:#8eafd0;transform:translateY(-1px);box-shadow:0 5px 14px rgba(34,95,180,.08)}
+.text-entry textarea{border-color:#d3dddc;border-radius:15px;background:#fffefa}.text-entry textarea:focus{border-color:#6c9aca;box-shadow:0 0 0 4px rgba(42,105,180,.1)}.text-entry textarea::placeholder{color:#899497}
+.scale-box{border:1px solid #dfe6e3;border-radius:20px;padding:20px 21px;background:linear-gradient(145deg,#fffefa,#f9fbf8);box-shadow:0 8px 24px rgba(31,43,51,.055);margin-bottom:14px}.scale-top{margin-bottom:13px}.scale-top strong{font-size:16px;letter-spacing:-.02em}.scale-value{font-size:34px;letter-spacing:-.05em;color:#202d37;font-variant-numeric:tabular-nums}.scale-box input[type=range]{accent-color:#2868b1;cursor:pointer;height:8px}.scale-box input[type=range]::-webkit-slider-thumb{width:22px;height:22px;border:4px solid white;border-radius:50%;background:#2868b1;box-shadow:0 1px 5px #748593;appearance:none}.scale-box input[type=range]::-moz-range-thumb{width:15px;height:15px;border:4px solid white;border-radius:50%;background:#2868b1;box-shadow:0 1px 5px #748593}.scale-sub{color:#718087;font-size:12px}.scale-sub input{background:#fffefa;border-color:#d3dddc;border-radius:10px}.scale-ends{display:flex;justify-content:space-between;gap:12px;flex:1}.bottom-row{margin-top:13px}.link-btn{color:#2865aa}.link-btn:hover{text-decoration:underline;text-underline-offset:3px}.hint{color:#7c898e}
+.sidebar{padding:22px;background:#f4f6f2;gap:15px;scrollbar-color:#c6d0d1 #f3f5f2}.guide{border-color:#e1e6e1;border-radius:21px;padding:23px;background:#fffefa;box-shadow:0 8px 26px rgba(33,48,51,.04)}.guide .label{font-size:10px;letter-spacing:.17em;color:#2868b1}.guide h3{font-size:25px;letter-spacing:-.045em;margin:9px 0 5px}.guide .goal{color:#28537b;font-size:15px;line-height:1.45;margin-bottom:13px}.guide p{color:#56656e;line-height:1.65}.subsection-title{font-size:10px;letter-spacing:.15em;color:#718087;margin-top:17px}.question-box{background:linear-gradient(145deg,#f1f6fb,#f7f9fa);border-color:#dce7ee;border-radius:16px;padding:16px}.question-box strong{color:#315a82;font-size:13px}.question-box p{font-size:13px}
+.status-chip{background:#eaf1fb;color:#2d5788}.sensor-readings{border-color:#e8ece8}.sensor-caution,.timer-note{color:#77858b}.note{background:#f7f8f5;border-color:#e4e8e2;border-radius:15px;color:#596870}
+.overlay{background:rgba(25,35,43,.48);backdrop-filter:blur(5px)}.modal{border:1px solid rgba(255,255,255,.65);border-radius:26px;background:#fffefa;box-shadow:0 40px 110px rgba(13,23,31,.28);padding:clamp(22px,3vw,34px)}.modal h2{letter-spacing:-.045em}.metric{border-color:#e2e7e2;border-radius:17px;background:#fffefa}.track{background:#e8eeeb}.track .before{background:#a5b9c6}.track .after{background:#2868b1}.metric-explanation{background:#f7f9f6;border-color:#e4e9e3}.chart{border-color:#e1e7e3;border-radius:16px}
+.preparation-screen{background:radial-gradient(ellipse at 70% 10%,#e8f1f8,transparent 45%),linear-gradient(140deg,#fafbf7,#edf2ef)}.preparation-card{max-width:720px;border-color:#e1e7e1;border-radius:26px;padding:clamp(26px,4vw,42px);box-shadow:0 28px 74px rgba(31,43,51,.11)}.preparation-card h2{letter-spacing:-.045em}.preparation-clock{color:#2868b1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.preparation-controls select{border-color:#d5dfda;border-radius:12px;background:#fffefa}
+.observations-live{background:#f4f8f6;border-color:#e0e8e3}.observations-live .observation-head{color:#2868a5}.observations-live .observation-item{border-color:#e3eae5;color:#3e5359}.highlight-item{background:#f4f8f5;border-color:#dfe8e2;border-radius:15px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #79a9dc;outline-offset:3px;box-shadow:0 0 0 5px rgba(50,111,180,.1)}
+@media (max-width:1050px){.start-wrap{grid-template-columns:1fr;align-items:start;max-width:760px}.workspace{grid-template-columns:minmax(0,1fr) 340px}}
+@media (max-width:760px){.app{height:100dvh;margin:0;border-radius:0;border:0}.start-wrap{padding:32px 20px 42px;gap:22px}.hero h2{font-size:clamp(38px,10vw,52px)}.hero>p{font-size:15px}.start-wrap>.card{padding:23px}.workspace{grid-template-columns:minmax(0,1fr)}.messages{padding:18px 16px}.composer{padding:13px}.sidebar{background:#f4f6f2}.guide{padding:16px}.modal{padding:20px;border-radius:22px}.scale-sub{align-items:stretch;flex-direction:column}.scale-ends{width:100%}.top-actions{gap:5px}.top-actions .btn.small{padding:8px 9px;font-size:11px}.brand{gap:9px}.logo{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
     <div class="brand">
-      <div class="logo">◔</div>
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="24" height="24" fill="none"><circle cx="16" cy="16" r="10.5" stroke="#2868b1" stroke-width="2.4"/><path d="M16 5.5v10.7l7.6 7.2" stroke="#397f83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="2" fill="#2868b1"/></svg></div>
       <div>
         <h1>FocusEase</h1>
         <p>Guided Focusing</p>
@@ -134,14 +136,14 @@ header{padding:15px 24px;background:rgba(255,255,255,.97)}
     <div class="start-wrap">
       <div class="hero">
         <span class="eyebrow">Before you begin</span>
-        <h2>Explore your experience at your own pace</h2>
-        <p>FocusEase helps a person slow down, stay with one issue, and describe it more clearly. It does <strong>not</strong> solve the problem for the user, and it does <strong>not</strong> diagnose anything. A good result can be a clearer description, a small shift, or even noticing that nothing changed.</p>
+        <h2>A guided pause to notice what matters</h2>
+        <p>FocusEase helps you slow down, stay with one issue, and describe it more clearly. It does <strong>not</strong> solve the problem for you or diagnose anything. A good result can be a clearer description, a small shift, or simply noticing that nothing changed.</p>
         <div class="card">
           <div class="list">
             <div class="item"><div class="dot">1</div><div><strong>Choose one issue</strong><span>Pick one concern for a few minutes.</span></div></div>
             <div class="item"><div class="dot">2</div><div><strong>Notice how it feels</strong><span>This can be a body feeling, a mood, a vague sense, or nothing clear yet.</span></div></div>
-            <div class="item"><div class="dot">3</div><div><strong>Try simple words</strong><span>The app helps the user find a short phrase and check if it fits.</span></div></div>
-            <div class="item"><div class="dot">4</div><div><strong>Compare start and end</strong><span>At the end the user sees what changed, what stayed the same, and optional EmotiBit observations.</span></div></div>
+            <div class="item"><div class="dot">3</div><div><strong>Try simple words</strong><span>Find a short phrase and check whether it fits.</span></div></div>
+            <div class="item"><div class="dot">4</div><div><strong>Compare your start and end</strong><span>See what changed, what stayed the same, and optional EmotiBit observations.</span></div></div>
           </div>
         </div>
       </div>
@@ -189,9 +191,9 @@ header{padding:15px 24px;background:rgba(255,255,255,.97)}
         <div id="liveObservations" class="observations-live" aria-live="polite" hidden></div>
         <div class="composer" id="composer">
           <div id="scaleBox" class="scale-box">
-            <div class="scale-top"><label for="scaleInput"><strong>Your current estimate</strong></label><div class="scale-value"><span id="scaleValue">50</span>/100</div></div>
+            <div class="scale-top"><label for="scaleInput"><strong id="scaleTitle">Your rating</strong></label><div class="scale-value"><span id="scaleValue">50</span>/100</div></div>
             <input id="scaleInput" type="range" min="0" max="100" step="1" value="50">
-            <div class="scale-sub"><span>0 = low / hard · 100 = high / easy</span><label>Type number <input id="scaleNumber" type="number" min="0" max="100" step="1" value="50"></label></div>
+            <div class="scale-sub"><div class="scale-ends"><span id="scaleLowLabel">0 = not strong at all</span><span id="scaleHighLabel">100 = very strong</span></div><label>Or enter a value <input id="scaleNumber" type="number" min="0" max="100" step="1" value="50"></label></div>
           </div>
           <div id="choices" class="choice-row"></div>
           <form id="messageForm" class="text-entry">
@@ -388,6 +390,11 @@ function renderInput(){
   $("messageText").value='';
   $("messageText").placeholder = prompt.placeholder || 'Write a short answer...';
   $("hint").textContent = prompt.hint || (isScale ? 'Choose a number from 0 to 100.' : 'Choose an option or write a short answer.');
+  const isIntensity = state.step === 'intensity_before' || state.step === 'intensity_after';
+  const isClarity = state.step === 'clarity_before' || state.step === 'clarity_after';
+  $("scaleTitle").textContent = isIntensity ? 'Issue intensity' : isClarity ? 'Description clarity' : 'Your rating';
+  $("scaleLowLabel").textContent = isIntensity ? '0 = not strong at all' : isClarity ? '0 = hard to describe' : '0';
+  $("scaleHighLabel").textContent = isIntensity ? '100 = very strong' : isClarity ? '100 = easy to describe' : '100';
   $("scaleInput").value = '50'; $("scaleNumber").value = '50'; $("scaleValue").textContent='50';
   const choices = $("choices"); clearNode(choices);
   if(Array.isArray(prompt.options)){
@@ -398,7 +405,7 @@ function renderInput(){
   const oldConfirm = document.getElementById('scaleConfirm');
   if(oldConfirm) oldConfirm.remove();
   if(isScale){
-    const btn = addText($("scaleBox"),'button','Confirm number','btn small'); btn.id='scaleConfirm'; btn.type='button'; btn.style.marginTop='10px'; btn.onclick=()=>respond(Number($("scaleNumber").value));
+    const btn = addText($("scaleBox"),'button','Continue','btn small'); btn.id='scaleConfirm'; btn.type='button'; btn.style.marginTop='10px'; btn.onclick=()=>respond(Number($("scaleNumber").value));
   }
 }
 
