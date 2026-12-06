@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title FocusEase v1.1.0 - Guided Mentor and EmotiBit
+title FocusEase v1.1.1 - Guided Mentor and EmotiBit
 where py >nul 2>nul
 if %errorlevel%==0 (
     py -3 launcher.py

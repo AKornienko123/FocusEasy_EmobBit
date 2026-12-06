@@ -137,15 +137,15 @@ def port_open() -> bool:
 
 
 def main() -> int:
-    print('FocusEase v1.1.0 — one-click local research mode')
+    print('FocusEase v1.1.1 — one-click local research mode')
     print('Site:', URL)
     if port_open():
         version = server_version()
-        if version != '1.1.0':
+        if version != '1.1.1':
             print(f'ERROR: port {PORT} is occupied by another server (version: {version}).')
             print('Stop the previous FocusEase version before opening this one.')
             return 1
-        print('FocusEase v1.1.0 server already running. Reopening browser.')
+        print('FocusEase v1.1.1 server already running. Reopening browser.')
         launch_oscilloscope()
         webbrowser.open(URL)
         return 0
@@ -156,7 +156,7 @@ def main() -> int:
             if server.poll() is not None:
                 print('Server exited unexpectedly. Return code:', server.returncode)
                 return 1
-            if server_version() == '1.1.0':
+            if server_version() == '1.1.1':
                 break
             time.sleep(0.1)
         else:

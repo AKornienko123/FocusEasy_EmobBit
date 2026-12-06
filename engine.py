@@ -206,17 +206,6 @@ def clamp(x: float) -> float:
     return max(0.0, min(1.0, x))
 
 
-def memberships(value: float | int | None) -> dict[str, float]:
-    if value is None:
-        return {"low": 0.0, "medium": 0.0, "high": 0.0}
-    x = max(0.0, min(100.0, float(value)))
-    return {
-        "low": 1.0 if x <= 25 else clamp((50 - x) / 25),
-        "medium": clamp((x - 25) / 25) if x <= 50 else clamp((75 - x) / 25),
-        "high": 0.0 if x <= 50 else clamp((x - 50) / 25),
-    }
-
-
 def clean(value: Any) -> str:
     return re.sub(r"[\x00-\x1f]+", " ", str(value if value is not None else "")).strip()[:350]
 
@@ -489,6 +478,14 @@ class Session:
                 example="Example: 'more heavy than tight'.",
                 placeholder="Write the better word…",
             )
+        if self.step == "refine_text":
+            return opt(
+                "What word or phrase feels closer?",
+                [("Leave it open", "none")], kind="mixed", stage=3,
+                guidance="Use your own short words. You do not need a perfect description.",
+                example="Example: 'like a knot' or 'a heavy weight'.",
+                placeholder="Type your own word or phrase…",
+            )
         if self.step == "fit_again":
             return opt(
                 f"Does '{self.handle}' fit better?",
@@ -586,7 +583,9 @@ class Session:
             "coach": guide_for(p["stage"]),
             "progress": {"stage": p["stage"], "stage_names": STAGES},
             "insights": self.insights(),
-            "debug": self.decision_log[-1] if self.decision_log else None,
+            # Do not attribute a previous fuzzy decision to a new, unrelated question.
+            "debug": next((entry for entry in reversed(self.decision_log)
+                           if entry.get("step") == self.step), None),
             "decision_log": self.decision_log[-25:],
         }
 
@@ -629,7 +628,7 @@ class Session:
             "intensity_before": "clarity_before", "clarity_before": "space", "space": "sense",
             "sense": "alternative", "location": "quality", "alternative": "aspect",
             "quality": "aspect", "handle_text": "aspect", "fit": "aspect", "refine": "aspect",
-            "fit_again": "aspect", "fit_bridge": "aspect", "aspect": "movement", "meaning": "movement",
+            "fit_again": "aspect", "fit_bridge": "aspect", "refine_text": "aspect", "aspect": "movement", "meaning": "movement",
             "meaning_text": "movement", "movement": "takeaway", "takeaway": "intensity_after",
             "intensity_after": "clarity_after", "clarity_after": "finished",
         }
@@ -727,6 +726,8 @@ class Session:
         elif step == "alternative":
             if value in ("none", "unsure") or value.lower() in ("nothing", "not sure", "no sensation"):
                 self._to_asking()
+            elif value == "other":
+                self.step = "handle_text"
             else:
                 self.quality = QUALITY_NAMES.get(value, label)
                 self.handle = self.quality
@@ -772,12 +773,20 @@ class Session:
                 self.step = 'fit_again'
         elif step == "refine":
             self.revised = True
-            if value not in ("none", "unsure"):
-                self.handle = label if value in QUALITY_NAMES or value in {v for _, v in SENSATIONS} else value
-            if value != "none":
-                self.step = "fit_again"
-            else:
+            if value == "other":
+                self.step = "refine_text"
+            elif value == "none":
                 self._to_asking()
+            else:
+                self.handle = QUALITY_NAMES.get(value, label) if value in {v for _, v in SENSATIONS} else value
+                self.step = "fit_again"
+        elif step == "refine_text":
+            if value == "none":
+                self._to_asking()
+            else:
+                self.handle = value
+                self._capture_phrase(value)
+                self.step = "fit_again"
         elif step == "fit_again":
             self.fit = value
             self._to_asking()

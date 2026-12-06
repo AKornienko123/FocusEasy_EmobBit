@@ -182,15 +182,18 @@ def sensor_reflection(change_ratio: float, motion_g: float | None) -> dict:
     movement is an approximate acceleration signal in g.
     """
     change = degree(min(100.0, max(0.0, change_ratio * 70)))
-    motion = degree(min(100.0, max(0.0, (motion_g or 0) / 0.18 * 100)))
-    still = 1.0 - motion['high'] if motion_g is not None else 1.0
+    # An unavailable accelerometer is UNKNOWN movement, not a stationary user.
+    motion = degree(min(100.0, max(0.0, motion_g / 0.18 * 100))) if motion_g is not None else None
+    still = motion['low'] if motion is not None else 0.0
     rules = {
         'B1: moderate change AND low movement -> consider reflecting': round(min(change['medium'], still), 3),
         'B2: strong change AND low movement -> consider reflecting': round(min(change['high'], still), 3),
-        'B3: high movement -> suppress reflection': round(motion['high'], 3),
+        'B3: high movement -> suppress reflection': round(motion['high'], 3) if motion is not None else 0.0,
     }
     strength = max(rules['B1: moderate change AND low movement -> consider reflecting'],
                    rules['B2: strong change AND low movement -> consider reflecting'])
-    return {'offer_reflection': strength >= .35 and rules['B3: high movement -> suppress reflection'] < .7,
+    return {'offer_reflection': motion is not None and strength >= .35
+            and rules['B3: high movement -> suppress reflection'] < .7,
             'strength': round(strength, 3), 'rules': rules,
+            'movement_available': motion is not None,
             'change_ratio': round(change_ratio, 3)}

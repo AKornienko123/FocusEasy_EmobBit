@@ -1,4 +1,4 @@
-"""FocusEase v1.1.0: local-only Guided Mentor with optional EmotiBit and research logs.
+"""FocusEase v1.1.1: local-only Guided Mentor with optional EmotiBit and research logs.
 
 Launch with start_windows.bat on Windows or `python server.py` elsewhere.
 No external Python dependencies. All HTTP/OSC interfaces bind to loopback.
@@ -82,7 +82,7 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
             return
         if path == '/api/health':
-            return self.respond(200, {'status': 'ok', 'version': '1.1.0', 'osc_listener_error': RECEIVER.error})
+            return self.respond(200, {'status': 'ok', 'version': '1.1.1', 'osc_listener_error': RECEIVER.error})
         if path in ('/api/sensor/status', '/api/session/export', '/api/session/report'):
             params = parse_qs(parts.query)
             sid = params.get('session_id', [''])[0]
@@ -126,7 +126,8 @@ class Handler(BaseHTTPRequestHandler):
                 RECEIVER.begin(s.id, sensor_enabled, stage=0, preparing=sensor_enabled,
                                question_id=state['step'], question=state['prompt']['text'])
                 stored = STORE.begin(s.id, save=data.get('save_session') is True,
-                                     sensor_enabled=sensor_enabled, state=state)
+                                     sensor_enabled=sensor_enabled, state=state,
+                                     started=RECEIVER.sessions[s.id].start)
                 return self.respond(200, {**state, 'preparing': sensor_enabled,
                                           'logging_enabled': stored.save})
             sid = str(data.get('session_id', ''))
@@ -207,7 +208,7 @@ if __name__ == '__main__':
     RECEIVER.start()
     thread = Thread(target=persist_loop, name='FocusEase sensor log writer', daemon=True)
     thread.start()
-    print(f'FocusEase v1.1.0 — open http://127.0.0.1:{port}')
+    print(f'FocusEase v1.1.1 — open http://127.0.0.1:{port}')
     print(f'EmotiBit OSC listener: 127.0.0.1:{RECEIVER.port}')
     if RECEIVER.error:
         print('Sensor listener warning:', RECEIVER.error)
