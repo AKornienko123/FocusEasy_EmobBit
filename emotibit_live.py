@@ -420,7 +420,6 @@ class EmotiBitReceiver:
                 rec.alert_states.clear()
                 rec.alert_candidates.clear()
                 rec.last_alert_second.clear()
-                rec.alert_counter = 0
                 self.axes.clear()
                 rec.enabled = True
                 rec.stage(now, stage)
@@ -433,7 +432,6 @@ class EmotiBitReceiver:
                 rec.alert_states.clear()
                 rec.alert_candidates.clear()
                 rec.last_alert_second.clear()
-                rec.alert_counter = 0
 
     def complete_preparation(self, sid: str, stage: int, question_id: str,
                              question: str, skipped: bool) -> dict:
@@ -524,6 +522,14 @@ class EmotiBitReceiver:
                 status = "live" if available == len(METRICS) else "partial" if available else "waiting"
             else:
                 status = "waiting"
+            baseline_status = None
+            if rec and enabled and rec.focus_start_offset is not None:
+                from biofeedback import baseline_snapshot
+                baseline = baseline_snapshot(rec, rec.averages())
+                channels = ('HR', 'EA', 'T1', 'MOTION')
+                available_channels = [tag for tag in channels if baseline[tag] is not None]
+                baseline_status = {'source': baseline['source'], 'ready': bool(available_channels),
+                                   'available_channels': available_channels}
             result = {
                 "enabled": enabled,
                 "status": status,
@@ -544,10 +550,7 @@ class EmotiBitReceiver:
                 "preparing": bool(rec and enabled and rec.focus_start_offset is None),
                 "observations": list(rec.alerts[-20:]) if rec and enabled else [],
                 "observation_total": rec.alert_counter if rec and enabled else 0,
-                "baseline_status": (
-                    {'source': __import__('biofeedback').baseline_snapshot(rec,rec.averages())['source'],
-                     'ready': __import__('biofeedback').baseline_snapshot(rec,rec.averages())['HR'] is not None}
-                    if rec and enabled and rec.focus_start_offset is not None else None),
+                "baseline_status": baseline_status,
                 "summary": summarize(rec) if rec and rec.enabled and rec.end is not None else None,
                 "missing_channels": [tag for tag in ("HR", "EA", "T1", "MOTION") if fields[tag]["value"] is None]
             }

@@ -76,6 +76,39 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 .highlight-item{background:#f5f9ff;border:1px solid #e0ebf5;border-radius:12px;padding:12px;margin:10px 0}
 .highlight-item strong{display:block;font-size:14px}
 .highlight-item p{margin:5px 0;font-size:13px;color:#4d5b6a}
+/* FocusEase visual polish: quiet surfaces, clear hierarchy, confident actions. */
+:root{
+  --bg:#f3f5f3;--panel:#f8faf8;--ink:#1f2b35;--muted:#64727c;
+  --line:#dfe6e3;--accent:#245fa8;--accent-2:#4a89c7;--soft:#eaf2fb;
+  --shadow:0 18px 48px rgba(27,48,64,.09);
+}
+body{background:radial-gradient(ellipse at 50% -18%,#fff 0%,var(--bg) 68%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.005em}
+.app{border-radius:26px;box-shadow:0 22px 60px rgba(31,49,61,.1)}
+header{padding:15px 24px;background:rgba(255,255,255,.97)}
+.brand h1{font-size:17px;letter-spacing:-.025em}.logo{border-radius:14px}
+.top-actions{gap:8px}
+.btn:not(.secondary):not(.ghost){background:#245fa8;color:#fff;border-color:#245fa8;font-weight:680;box-shadow:0 3px 8px rgba(36,95,168,.2);transition:background .16s ease,box-shadow .16s ease,transform .16s ease}
+.btn:not(.secondary):not(.ghost):hover{background:#1c4f91;border-color:#1c4f91;box-shadow:0 5px 12px rgba(36,95,168,.24);transform:translateY(-1px)}
+.btn:not(.secondary):not(.ghost):active{transform:translateY(0);box-shadow:0 1px 3px rgba(36,95,168,.2)}
+.btn:disabled{opacity:.48;box-shadow:none;transform:none}
+.btn.secondary{transition:background .16s ease,border-color .16s ease}.btn.secondary:hover{background:#f6f8fa;border-color:#c8d3dc}
+.progress{background:#fcfdfc;padding:13px 24px}
+.progress-dot{width:25px;height:4px;border-radius:99px;background:#e2e7e5;transition:background .2s ease,width .2s ease}
+.progress-dot.complete{background:#8aa9c8}.progress-dot.current{width:35px;background:var(--accent)}
+.messages{padding:24px 28px 20px;gap:13px;background:linear-gradient(180deg,#fff 0%,#fdfefd 100%);scrollbar-color:#c2cdd4 #f7f9fa}
+.message{max-width:min(780px,86%);padding:13px 17px;border-radius:17px;box-shadow:0 3px 12px rgba(31,49,61,.035)}
+.message.bot{background:#f3f6f8}.message.user{background:#eaf3ed}
+.message .who{font-size:10px;letter-spacing:.09em;margin-bottom:4px}.message .text{font-size:15px;line-height:1.6}
+.composer{background:#fbfcfb;box-shadow:0 -8px 24px rgba(31,49,61,.025)}
+.choice{border-color:#c8d5df;border-radius:12px;transition:background .14s ease,border-color .14s ease,transform .14s ease}.choice:hover{background:#f1f6fb;border-color:#9bb8d3;transform:translateY(-1px)}
+.scale-box{border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(31,49,61,.04)}
+.scale-box input[type=range]{accent-color:#245fa8;cursor:pointer}
+.sidebar{background:#f7f9f7;gap:14px;scrollbar-color:#c2cdd4 #f7f9fa}
+.guide{box-shadow:0 3px 12px rgba(31,49,61,.025)}
+.guide h3{font-size:22px;letter-spacing:-.025em}.guide .goal{color:#244d75}
+.question-box{background:#f3f7fb;border-color:#dce7f0;border-radius:14px}.question-box strong{color:#2b527b}
+.modal{box-shadow:0 35px 90px rgba(12,27,40,.28)}
+@media (prefers-reduced-motion:reduce){.btn,.choice,.progress-dot{transition:none!important}}
 </style>
 </head>
 <body>
@@ -128,10 +161,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 
   <section id="preparationScreen" class="preparation-screen" hidden>
     <div class="preparation-card">
-      <span class="eyebrow">Optional EmotiBit preparation</span>
+      <span class="eyebrow">Optional EmotiBit calibration</span>
       <h2>Take a moment to settle in</h2>
       <p>Get comfortable and let your body settle. You do not need to change your breathing or force yourself to relax.</p>
-      <p class="small">EmotiBit can record a starting level during this time. If you already feel ready, you can continue immediately.</p>
+      <p class="small">EmotiBit uses the last 30 seconds of this period to estimate a personal starting level for each available signal. This helps account for what you were doing before the session. If you continue sooner, the app uses an early-session baseline instead.</p>
       <div class="preparation-clock" id="prepClock">02:00</div>
       <p id="prepStatus" class="small" role="status">Checking EmotiBit...</p>
       <div class="preparation-controls">
@@ -241,7 +274,7 @@ let timerRemaining = 0;
 let currentTimerDuration = 0;
 let prepTimer = null;
 let prepEndsAt = 0;
-let lastObservationId = 0;
+let lastObservationKey = '';
 
 const STAGES = ["Clearing Space", "Felt Sense", "Finding a Word", "Checking the Fit", "Asking", "Receiving"];
 
@@ -287,7 +320,9 @@ function renderProgress(){
   $("progressSubtitle").textContent = STAGES[ix];
   clearNode($("progressDots"));
   for(let i=0;i<6;i++){
-    const d = document.createElement('span'); d.className='progress-dot'+(i<=ix?' active':''); $("progressDots").appendChild(d);
+    const d = document.createElement('span');
+    d.className='progress-dot'+(state.finished || i<ix?' complete':i===ix?' current':'');
+    d.setAttribute('aria-hidden','true'); $("progressDots").appendChild(d);
   }
 }
 
@@ -303,12 +338,24 @@ function renderGuide(){
   $("guideDo").textContent = coach.do || '';
   $("guideExpect").textContent = coach.expect || '';
   $("questionText").textContent = prompt.text || '';
-  $("questionGuidance").textContent = prompt.guidance || '';
+  renderQuestionGuidance();
   $("questionExample").textContent = prompt.example ? `Example: ${prompt.example.replace(/^Example:\s*/i,'')}` : '';
   $("questionHint").textContent = prompt.hint || '';
   stopTimer();
   currentTimerDuration = prompt.focus_seconds || 0;
   $("timerRow").style.display = (!state.finished && currentTimerDuration) ? 'flex' : 'none';
+}
+
+function renderQuestionGuidance(){
+  if(!state) return;
+  const prompt = state.prompt || {};
+  $("questionGuidance").textContent = prompt.guidance || '';
+  const observations = sensorData?.observations || [];
+  const related = [...observations].reverse().find(item => item.question_id === state.step);
+  if(sensorData?.enabled && related && !state.finished){
+    $("questionGuidance").textContent += ' Optional body-signal reflection: ' + related.title +
+      '. If anything you noticed around this time feels relevant, you may include it in your answer. The measurement cannot identify a feeling or cause, and it is fine to disregard it.';
+  }
 }
 
 function renderMessages(){
@@ -360,7 +407,7 @@ function closeMobileGuide(){
   $("mobileGuideBtn").textContent='Instructions';
   $("mobileGuideBtn").setAttribute('aria-expanded','false');
 }
-function renderAll(){ closeMobileGuide(); renderProgress(); renderGuide(); renderMessages(); renderInput(); setError(state?.error || ''); $("summaryBtn").style.display='inline-block'; $("endBtn").style.display='inline-block'; }
+function renderAll(){ closeMobileGuide(); renderProgress(); renderGuide(); renderMessages(); renderInput(); setError(state?.error || ''); $("summaryBtn").style.display='inline-block'; $("endBtn").style.display=state.finished?'none':'inline-block'; }
 
 async function respond(value, skip=false){
   if(!state || state.finished || busy) return;
@@ -394,9 +441,10 @@ function renderLiveObservations(){
   el.hidden = !show;
   if (!show) { clearNode(el); return; }
   const newest = all.slice(-3);
-  const newestId = newest[newest.length-1]?.event_id || 0;
-  if(newestId === lastObservationId) return;
-  lastObservationId = newestId;
+  const newestEvent = newest[newest.length-1];
+  const newestKey = newestEvent ? `${newestEvent.timestamp_utc}:${newestEvent.event_id}` : '';
+  if(newestKey === lastObservationKey) return;
+  lastObservationKey = newestKey;
   clearNode(el);
   addText(el,'div',`Body signal observations · ${sensorData?.observation_total ?? all.length} so far`,'observation-head');
   newest.forEach(item=>{
@@ -421,6 +469,7 @@ async function refreshSensor(){
   try{
     sensorData = await apiGet('/api/sensor/status?session_id='+encodeURIComponent(state.session_id));
     updateSensorMini();
+    if(state && !state.finished && !state.preparing) renderQuestionGuidance();
     if(sensorPanelOpen) renderSensorPanel();
   }catch(err){ $("sensorChip").textContent='EmotiBit unavailable'; }
 }
@@ -525,7 +574,7 @@ function renderSensorPanel(){
   const toggleRow=addText(pane,'div','', 'option-line');
   const checkbox=document.createElement('input'); checkbox.type='checkbox'; checkbox.checked=!!sensorData?.enabled; checkbox.disabled=!!state?.finished; toggleRow.appendChild(checkbox);
   const label=document.createElement('div'); toggleRow.appendChild(label);
-  label.innerHTML='<strong>Use EmotiBit in this session</strong><div class="small">Turn off to clear the current session sensor capture. Turn on to begin a fresh capture window.</div>';
+  label.innerHTML='<strong>Use EmotiBit in this session</strong><div class="small">Turning the sensor off clears the current sensor capture. Turning it on again starts a fresh capture window on the same session timeline.</div>';
   checkbox.onchange=async()=>{
     checkbox.disabled=true;
     try{ sensorData = await api('/api/sensor/configure', {session_id: state.session_id, enabled: checkbox.checked}); updateSensorMini(); renderSensorPanel(); }
@@ -534,6 +583,10 @@ function renderSensorPanel(){
   addText(pane,'h3','Connection status');
   addText(pane,'p',sensorStatusText(sensorData));
   addText(pane,'p',`Listener: ${sensorData?.listener || '127.0.0.1:12345'} · Last packet age: ${sensorData?.last_packet_age_s ?? 'none'} s`,'small');
+  const baseline = sensorData?.baseline_status;
+  if(baseline) addText(pane,'p',baseline.ready
+    ? `Personal baseline · ${baseline.source} · available: ${(baseline.available_channels||[]).join(', ')}`
+    : `Personal baseline · ${baseline.source} · gathering usable readings`,'small');
   const td=sensorData?.temperature_diagnostics;
   if(td && sensorData?.metrics?.T1?.value==null){
     addText(pane,'p',`Temperature channels: T1=${td.T1_messages}, TH=${td.TH_messages} OSC messages received. ${td.T1_rejected+td.TH_rejected} rejected packets. If both counts are zero, enable T1/TH in Oscilloscope OSC settings.`,'note');
@@ -590,8 +643,8 @@ function openFuzzyLogic(){
   ];
   rules.forEach(([title,detail])=>{const el=addText(pane,'div','', 'fuzzy-rule');addText(el,'strong',title);addText(el,'p',detail,'small');});
   addText(pane,'p','Rules use the minimum for AND, combine outputs using maximum, and use a centroid to select a question style. These are degrees of membership, not probabilities.');
-  addText(pane,'p','B1: moderate sensor change with low movement → optional reflection. B2: stronger change with low movement → optional reflection. B3: high movement → suppress the observation. These rules compare changes with a personal baseline, not emotions.','small');
-  addText(pane,'p','Dialogue rules select the Asking question and whether a partly fitting word needs clarification. Sensor rules can add a reflection observation, but never interrupt or replace the six-step process.','small');
+  addText(pane,'p','Sustained changes in heart rate, skin conductance, temperature, or movement are compared with a personal baseline. Movement data must be available and low before changes in heart rate, skin conductance, or temperature can prompt reflection. Sustained movement changes can prompt their own optional context reflection. These measurements do not identify emotions.','small');
+  addText(pane,'p','Dialogue rules select the Asking question and whether a partly fitting word needs clarification. Sensor observations can add an optional reflection beside the active question, but never interrupt or replace the six-step process.','small');
   const logs=state?.decision_log||[];
   const latest=[...logs].reverse().find(x=>x?.rules && x?.action);
   if(latest){
@@ -651,7 +704,7 @@ async function finishPreparation(skipped){
     state=await api('/api/preparation/complete',{session_id:state.session_id,skipped, selected_duration_seconds:Number($('prepDuration').value)});
     $('preparationScreen').hidden=true;
     $('sessionArea').hidden=false;
-    lastObservationId=0;
+    lastObservationKey='';
     renderAll();
     await refreshSensor();
   }catch(err){

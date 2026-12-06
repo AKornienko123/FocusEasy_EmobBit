@@ -175,25 +175,32 @@ def infer(*, clarity: float | None, fit: float | None,
                      "allowed_actions":sorted(allowed)}, reason, crisp)
 
 
-def sensor_reflection(change_ratio: float, motion_g: float | None) -> dict:
-    """Fuzzy observation gate, not an emotion classifier.
+def sensor_reflection(change_ratio: float, motion_g: float | None,
+                      *, movement_metric: bool = False) -> dict:
+    """Fuzzy reflection gate; this is not an emotion classifier.
 
-    change_ratio = absolute change divided by the configured observation threshold;
-    movement is an approximate acceleration signal in g.
+    For HR, EDA, and temperature, movement must be available and low enough
+    before suggesting reflection. For movement itself, the measured change is
+    the context, so it is evaluated without using itself as a suppression gate.
     """
     change = degree(min(100.0, max(0.0, change_ratio * 70)))
-    # An unavailable accelerometer is UNKNOWN movement, not a stationary user.
     motion = degree(min(100.0, max(0.0, motion_g / 0.18 * 100))) if motion_g is not None else None
     still = motion['low'] if motion is not None else 0.0
+    suppressed = motion['high'] if motion is not None else 0.0
     rules = {
         'B1: moderate change AND low movement -> consider reflecting': round(min(change['medium'], still), 3),
         'B2: strong change AND low movement -> consider reflecting': round(min(change['high'], still), 3),
-        'B3: high movement -> suppress reflection': round(motion['high'], 3) if motion is not None else 0.0,
+        'B3: high movement -> suppress reflection': round(suppressed, 3),
     }
-    strength = max(rules['B1: moderate change AND low movement -> consider reflecting'],
-                   rules['B2: strong change AND low movement -> consider reflecting'])
-    return {'offer_reflection': motion is not None and strength >= .35
-            and rules['B3: high movement -> suppress reflection'] < .7,
+    if movement_metric:
+        rules['B4: movement change -> consider optional context'] = round(max(change['medium'], change['high']), 3)
+        strength = rules['B4: movement change -> consider optional context']
+    else:
+        strength = max(rules['B1: moderate change AND low movement -> consider reflecting'],
+                       rules['B2: strong change AND low movement -> consider reflecting'])
+    available = movement_metric or motion is not None
+    return {'offer_reflection': available and strength >= .35
+            and (movement_metric or suppressed < .7),
             'strength': round(strength, 3), 'rules': rules,
-            'movement_available': motion is not None,
+            'movement_available': available,
             'change_ratio': round(change_ratio, 3)}

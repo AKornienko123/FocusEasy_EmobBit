@@ -31,7 +31,7 @@ The application provides instructions, examples, optional questions, and a sessi
 - A six-step conversation with simple instructions and optional answers.
 - Question adaptation through a **Mamdani fuzzy rule system**.
 - Optional EmotiBit connection through the official **EmotiBit Oscilloscope** and local OSC streaming.
-- A skippable **2- or 5-minute preparation** before a sensor session.
+- An optional **2- or 5-minute calibration/preparation** before a sensor session.
 - A personal sensor baseline, non-interrupting live observations, and a concise end-of-session comparison.
 - Optional local session recording, with a downloadable ZIP containing answers, sensor data, observations, and the session report.
 
@@ -56,7 +56,8 @@ The dialogue controller uses three descriptive inputs: **clarity** (self-reporte
 | S4 | Clarity high AND information high → open question style. |
 | B1 | Moderate sensor change AND low movement → consider an optional reflection. |
 | B2 | Strong sensor change AND low movement → consider an optional reflection. |
-| B3 | High movement → suppress the reflection observation. |
+| B3 | High movement → suppress ambiguous HR/EDA/temperature reflections. |
+| B4 | A sustained movement change → offer an optional context reflection. |
 
 Dialogue rules use minimum for AND, maximum for combining rule outputs, and centroid defuzzification. The final action ranking additionally weights each action centroid by its strongest activated rule; it is a custom selection step built on Mamdani outputs. The six Focusing steps still determine the overall sequence. The fuzzy rules alter selected question wording and optional observations; they do not classify emotions.
 
@@ -69,9 +70,18 @@ EmotiBit is optional. The app shows:
 - **T1 / TH:** local sensor temperature in °C.
 - **Movement:** an approximate accelerometer-derived movement estimate.
 
-When enabled, the app first offers a preparation timer. You can continue immediately if ready. If preparation is skipped, the app uses an **early-session baseline**, explicitly identified in the results. Baseline and final 30-second windows are compared when enough data have been recorded.
+When enabled, the app offers a 2- or 5-minute calibration/preparation period. The last 30 seconds estimate a personal starting level for each available channel; these readings are marked as preparation and excluded from focusing time. If preparation is skipped or ends before 30 seconds, the app uses an **early-session baseline**, identified in the results. After a sensor reconnect, it establishes a fresh baseline while keeping the original session clock. The questionnaire separately asks for the user's starting intensity and clarity ratings; these are not inferred from sensor values.
 
-Changes in HR and EDA can appear as quiet observations on the **left side of the chat**. They are based on changes relative to the personal starting level, not on fixed emotional or clinical categories. An observation includes the Focusing step and the question visible at that time. Notifications are withheld when the movement stream is unavailable or shows substantial movement. Up to four notable moments are included in the final summary. Temperature and movement provide context, rather than live emotion notifications.
+Sustained changes in HR, EDA, temperature, or movement can appear as observations on the **left side of the chat** and as an optional reflection beside the question active when the shift was detected. The prompt invites the user to mention anything they noticed without claiming the sensor can identify a feeling or cause. Changes are compared with the user's own calibration level; HR/EDA/temperature reflections require available movement data and are suppressed during substantial movement. No fixed emotional or clinical categories are used. Up to four notable moments are included in the final summary.
+
+## Installation and Running (macOS)
+
+**Required:** macOS and Python 3.11 or newer. The app uses Python's standard library; no `pip install` is needed.
+
+1. Download or clone the project.
+2. In Terminal, run `cd "/path/to/FocusEasy_EmobBit"` followed by `./start_mac.command`.
+3. FocusEase opens in your browser at `http://127.0.0.1:8765`. Keep Terminal open during the session; press **Control+C** to stop it.
+4. If using EmotiBit, launch Oscilloscope separately, select the device, and enable OSC output to `127.0.0.1:12345`.
 
 ## Installation and Running (Windows)
 
@@ -85,7 +95,7 @@ Changes in HR and EDA can appear as quiet observations on the **left side of the
 
 The FocusEase Python server uses the Python **standard library only**. No virtual environment or `pip install` is required for the chatbot itself.
 
-### Setting up EmotiBit on the PC
+## Setting up EmotiBit on Windows
 
 1. Install the official [EmotiBit software for Windows](https://github.com/EmotiBit/ofxEmotiBit/releases), including **EmotiBit Oscilloscope**. Follow [EmotiBit Getting Started](https://github.com/EmotiBit/EmotiBit_Docs/blob/master/Getting_Started.md) to install any required drivers, prepare the Feather firmware, and configure the EmotiBit microSD Wi-Fi settings.
 2. Connect the sensor and computer to the **same compatible 2.4 GHz Wi-Fi network**. A personal phone hotspot is often simpler than an enterprise network.
@@ -98,19 +108,19 @@ If the sensor is unavailable, FocusEase works normally without it. The sensor st
 
 ## Session Data
 
-When local saving is enabled, the application creates a new folder in `sessions/` for each session. Session times share the same origin, including after the sensor is disconnected and re-enabled:
+When local saving is enabled, the application creates a new folder in the operating system's app-data folder: `~/Library/Application Support/FocusEase/sessions/` on macOS, `%LOCALAPPDATA%\FocusEase\sessions\` on Windows, or `$XDG_DATA_HOME/FocusEase/sessions/` (default `~/.local/share/FocusEase/sessions/`) on Linux. Session times share the same origin, including after the sensor is disconnected and re-enabled:
 
 | File | Contents |
 | --- | --- |
 | `answers.csv` | Every displayed question and answer: UTC timestamps, relative times, stage, question ID, response time, fuzzy action/style and available sensor snapshot. |
 | `sensor_seconds.csv` | One-second sensor means, UTC time, preparation/focusing phase, step and question context. |
-| `observations.csv` | Sustained HR/EDA changes with baseline, difference, timestamp, question, and sensor-fuzzy rule strength. |
+| `observations.csv` | Sustained HR, EDA, temperature, or movement changes with baseline, difference, timestamp, question, and sensor-fuzzy rule strength. |
 | `events.jsonl` | Chronological event log: preparation, questions, answers, observations and session end. |
 | `conversation.json` | Dialogue messages with timestamps. |
 | `session.json` | Session metadata, preparation, self-report and fuzzy decisions. |
 | `report.json` / `report.md` | End-of-session results and notable moments. |
 
-Timestamps are based on the computer clock when OSC packets arrive. A user can disable local saving before the session. The `sessions/` directory is excluded from Git to avoid publishing participant data.
+Timestamps are based on the computer clock when OSC packets arrive. A user can disable local saving before the session. Session files stay on the user's computer and are not transmitted by the app.
 
 ## References
 
