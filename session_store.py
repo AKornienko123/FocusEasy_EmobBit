@@ -15,10 +15,16 @@ from pathlib import Path
 import threading
 import time
 import zipfile
+import sys
 
 from emotibit_live import METRICS, STAGES, Recording, summarize
 
-ROOT = Path(__file__).resolve().parent / 'sessions'
+if sys.platform == "darwin":
+    ROOT = Path.home() / "Library" / "Application Support" / "FocusEase" / "sessions"
+elif sys.platform == "win32":
+    ROOT = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "FocusEase" / "sessions"
+else:
+    ROOT = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share")) / "FocusEase" / "sessions"
 ANSWER_COLUMNS = (
     'answer_timestamp_utc', 'seconds_from_start', 'question_timestamp_utc',
     'response_seconds', 'question_number', 'stage_number', 'focusing_stage',

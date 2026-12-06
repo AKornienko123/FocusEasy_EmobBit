@@ -31,7 +31,7 @@ The application provides instructions, examples, optional questions, and a sessi
 - A six-step conversation with simple instructions and optional answers.
 - Question adaptation through a **Mamdani fuzzy rule system**.
 - Optional EmotiBit connection through the official **EmotiBit Oscilloscope** and local OSC streaming.
-- A skippable **2- or 5-minute preparation** before a sensor session.
+- An optional **2- or 5-minute calibration/preparation** before a sensor session.
 - A personal sensor baseline, non-interrupting live observations, and a concise end-of-session comparison.
 - Optional local session recording, with a downloadable ZIP containing answers, sensor data, observations, and the session report.
 
@@ -56,7 +56,7 @@ The dialogue controller uses three descriptive inputs: **clarity** (self-reporte
 | S4 | Clarity high AND information high → open question style. |
 | B1 | Moderate sensor change AND low movement → consider an optional reflection. |
 | B2 | Strong sensor change AND low movement → consider an optional reflection. |
-| B3 | High movement → suppress the reflection observation. |
+| B3 | High movement → suppress ambiguous HR/EDA/temperature reflections; movement may be noted as context. |
 
 Dialogue rules use minimum for AND, maximum for combining rule outputs, and centroid defuzzification. The six Focusing steps still determine the overall sequence. The fuzzy rules alter selected question wording and optional observations; they do not classify emotions.
 
@@ -69,9 +69,9 @@ EmotiBit is optional. The app shows:
 - **T1 / TH:** local sensor temperature in °C.
 - **Movement:** an approximate accelerometer-derived movement estimate.
 
-When enabled, the app first offers a preparation timer. You can continue immediately if ready. If preparation is skipped, the app uses an **early-session baseline**, explicitly identified in the results. Baseline and final 30-second windows are compared when enough data have been recorded.
+When enabled, the app offers a 2- or 5-minute calibration/preparation period. The last 30 seconds estimate a personal starting level for each available channel; calibration readings are labeled as preparation and are not counted as focusing time. If preparation is skipped, the app uses an **early-session baseline**, explicitly identified in the results. Baseline and final 30-second windows are compared when enough data have been recorded. The questionnaire separately asks for the user's own starting intensity and clarity ratings; these are not inferred from sensor values.
 
-Changes in HR and EDA can appear as quiet observations on the **left side of the chat**. They are based on changes relative to the personal starting level, not on fixed emotional or clinical categories. An observation includes the Focusing step and the question visible at that time. Up to four notable moments are included in the final summary. Temperature and movement provide context, rather than live emotion notifications.
+Sustained changes in HR, EDA, temperature, or movement can appear as observations on the **left side of the chat** and as an optional reflection beside the question that was active when the change was detected. The reflection invites the user to include anything they noticed, while making clear the signal cannot identify a feeling or cause. HR, EDA, temperature, and movement are compared with the user's own calibration levels; movement suppresses ambiguous HR/EDA/temperature observations, while movement changes can themselves be noted as context. No fixed emotional or clinical categories are used. Up to four notable moments are included in the final summary.
 
 ## Installation and Running (Windows)
 
@@ -98,19 +98,19 @@ If the sensor is unavailable, FocusEase works normally without it. The sensor st
 
 ## Session Data
 
-When local saving is enabled, the application creates a new folder in `sessions/` for each session:
+When local saving is enabled, the application creates a new folder for each session in the operating system's app-data folder: `~/Library/Application Support/FocusEase/sessions/` on macOS, `%LOCALAPPDATA%\FocusEase\sessions\` on Windows, or `$XDG_DATA_HOME/FocusEase/sessions/` (defaulting to `~/.local/share/FocusEase/sessions/`) on Linux:
 
 | File | Contents |
 | --- | --- |
 | `answers.csv` | Every displayed question and answer: UTC timestamps, relative times, stage, question ID, response time, fuzzy action/style and available sensor snapshot. |
 | `sensor_seconds.csv` | One-second sensor means, UTC time, preparation/focusing phase, step and question context. |
-| `observations.csv` | Sustained HR/EDA changes with baseline, difference, timestamp, question, and sensor-fuzzy rule strength. |
+| `observations.csv` | Sustained HR, EDA, temperature, or movement changes with baseline, difference, timestamp, question, and sensor-fuzzy rule strength. |
 | `events.jsonl` | Chronological event log: preparation, questions, answers, observations and session end. |
 | `conversation.json` | Dialogue messages with timestamps. |
 | `session.json` | Session metadata, preparation, self-report and fuzzy decisions. |
 | `report.json` / `report.md` | End-of-session results and notable moments. |
 
-Timestamps are based on the computer clock when OSC packets arrive. A user can disable local saving before the session. The `sessions/` directory is excluded from Git to avoid publishing participant data.
+Timestamps are based on the computer clock when OSC packets arrive. A user can disable local saving before the session. Session files stay in the user's local app-data folder and are not transmitted by the app.
 
 ## References
 

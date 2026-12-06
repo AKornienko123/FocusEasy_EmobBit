@@ -128,10 +128,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 
   <section id="preparationScreen" class="preparation-screen" hidden>
     <div class="preparation-card">
-      <span class="eyebrow">Optional EmotiBit preparation</span>
+      <span class="eyebrow">Optional EmotiBit calibration</span>
       <h2>Take a moment to settle in</h2>
       <p>Get comfortable and let your body settle. You do not need to change your breathing or force yourself to relax.</p>
-      <p class="small">EmotiBit can record a starting level during this time. If you already feel ready, you can continue immediately.</p>
+      <p class="small">EmotiBit uses the last 30 seconds of this period to estimate your personal starting level for each available signal. This helps account for differences in what you were doing before the session. If you already feel ready, you can continue immediately; the app will use an early-session baseline when calibration is skipped.</p>
       <div class="preparation-clock" id="prepClock">02:00</div>
       <p id="prepStatus" class="small" role="status">Checking EmotiBit...</p>
       <div class="preparation-controls">
@@ -303,12 +303,23 @@ function renderGuide(){
   $("guideDo").textContent = coach.do || '';
   $("guideExpect").textContent = coach.expect || '';
   $("questionText").textContent = prompt.text || '';
-  $("questionGuidance").textContent = prompt.guidance || '';
+  renderQuestionGuidance();
   $("questionExample").textContent = prompt.example ? `Example: ${prompt.example.replace(/^Example:\s*/i,'')}` : '';
   $("questionHint").textContent = prompt.hint || '';
   stopTimer();
   currentTimerDuration = prompt.focus_seconds || 0;
   $("timerRow").style.display = (!state.finished && currentTimerDuration) ? 'flex' : 'none';
+}
+
+function renderQuestionGuidance(){
+  if(!state) return;
+  const prompt = state.prompt || {};
+  $("questionGuidance").textContent = prompt.guidance || '';
+  const latest = (sensorData?.observations || []).slice(-1)[0];
+  if (sensorData?.enabled && latest && latest.question_id === state.step && !state.finished) {
+    const reflected = ' Optional body-signal reflection: ' + latest.title + '. If anything you noticed around this time feels relevant, you may include it. The measurement cannot tell what you are feeling, and it is fine to disregard it.';
+    $("questionGuidance").textContent += reflected;
+  }
 }
 
 function renderMessages(){
@@ -421,6 +432,7 @@ async function refreshSensor(){
   try{
     sensorData = await apiGet('/api/sensor/status?session_id='+encodeURIComponent(state.session_id));
     updateSensorMini();
+    if(state && !state.finished && !state.preparing) renderQuestionGuidance();
     if(sensorPanelOpen) renderSensorPanel();
   }catch(err){ $("sensorChip").textContent='EmotiBit unavailable'; }
 }
@@ -590,8 +602,8 @@ function openFuzzyLogic(){
   ];
   rules.forEach(([title,detail])=>{const el=addText(pane,'div','', 'fuzzy-rule');addText(el,'strong',title);addText(el,'p',detail,'small');});
   addText(pane,'p','Rules use the minimum for AND, combine outputs using maximum, and use a centroid to select a question style. These are degrees of membership, not probabilities.');
-  addText(pane,'p','B1: moderate sensor change with low movement → optional reflection. B2: stronger change with low movement → optional reflection. B3: high movement → suppress the observation. These rules compare changes with a personal baseline, not emotions.','small');
-  addText(pane,'p','Dialogue rules select the Asking question and whether a partly fitting word needs clarification. Sensor rules can add a reflection observation, but never interrupt or replace the six-step process.','small');
+  addText(pane,'p','Sustained changes in heart rate, skin conductance, temperature, or movement are compared with the personal calibration level. Movement suppresses ambiguous heart-rate, skin-conductance, and temperature reflections; movement itself may be noted as context. Signals are not emotion labels.','small');
+  addText(pane,'p','A sensor observation can add an optional reflection beside the current questionnaire prompt. It never interrupts or replaces the six-step process, and the user can ignore it.','small');
   const logs=state?.decision_log||[];
   const latest=[...logs].reverse().find(x=>x?.rules && x?.action);
   if(latest){
